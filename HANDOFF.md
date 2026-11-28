@@ -30,11 +30,11 @@
 ████████████████████  100%     0 / 4     フェーズ3：公開
 ████████████████████  100%     0 / 31    合計 / Total
 公開まで残り 0 件（上から「フェーズ3：公開」の節まで） / 0 open until release
-回答待ち：3 件（回答済み 24 件） / Waiting: 3 open, 24 answered
+回答待ち：4 件（回答済み 24 件） / Waiting: 4 open, 24 answered
 保留（合計に含めない）：2 件（済み 0 件） / On hold (not in total): 2 open, 0 done
 公開後（合計に含めない）：4 件（済み 6 件） / After release (not in total): 4 open, 6 done
 
-前回の区切り（2026-10-29）から：完了 +0 件、タスクの数 +0 件 / Since last checkpoint (2026-10-29): done +0, tasks +0
+前回の区切り（2026-11-29）から：完了 +0 件、タスクの数 +0 件 / Since last checkpoint (2026-11-29): done +0, tasks +0
 ```
 
 ## 現在地
@@ -48,7 +48,7 @@
 - X（SNS）の宣伝文の案は 2026-10-20 に会話で渡した（リポジトリには置いていない）
 - ドメインは買わず、GitHub Pages のままにすると決めた（`logs/decisions.md` 2026-10-29。10-24 の omoide-prompt.com の決定を置き換え）。専用ドメインへの移行と AdSense は TODO.md「保留」H1・H2。
   X の宣伝は今の住所でしてよい
-- 「出典：Claude の自作」の行は `fix/remove-claude-credit` の PR で外した（マージで公開版に出る）
+- 「出典：Claude の自作」の行は `fix/remove-claude-credit` で外した。手元のコミットだけで、push と PR は本人の OK のあと（TODO.md の W7。依頼した ops の会話の決まり）
 - Amazon の商品 3 つ・置き場所・リポジトリの説明文・開かれた回数を数える GoatCounter の案は、2026-11-29 にまとめて 1 枚の案の画面で渡した。答え待ちは TODO.md「確認待ち（本人）」
 - 「公開後」の残りのうち、ユーザーが決めることはアプリの無いスマホで Gemini の Web 版を開くか・ライセンス
 - 2026-11-29 から手元は Windows（以前は WSL）。`~/.cache/photo-prompt-builder/tools/` は Windows 側に無い。手元の落とし穴は KNOWLEDGE.md 2026-11-29
