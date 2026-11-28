@@ -5,7 +5,9 @@ import { PresetPicker } from './components/PresetPicker'
 import { PromptActions } from './components/PromptActions'
 import { PromptView } from './components/PromptView'
 import { RecentList } from './components/RecentList'
+import { ShopLinks } from './components/ShopLinks'
 import { aiSites } from './data/aiSites'
+import { amazonProducts } from './data/amazonProducts'
 import { catalog } from './data/catalog'
 import { presetSamples, sampleOriginals } from './data/samples'
 import { buildPrompt } from './prompt/buildPrompt'
@@ -132,6 +134,10 @@ function App() {
           <RecentList entries={recent} catalog={catalog} onRestore={setSelection} />
         </div>
       </main>
+      {/* 使う流れの後ろ、画面のいちばん下に置く（logs/decisions.md 2026-11-29） */}
+      <footer className="app-footer">
+        <ShopLinks products={amazonProducts} />
+      </footer>
     </div>
   )
 }

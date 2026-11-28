@@ -1,7 +1,8 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 import { aiSites } from './data/aiSites'
+import { AMAZON_ASSOCIATE_TAG, AMAZON_DISCLAIMER, amazonProducts } from './data/amazonProducts'
 import { catalog } from './data/catalog'
 import { defaultSelection } from './prompt/selection'
 import { FAVORITES_KEY } from './storage/favorites'
@@ -69,6 +70,22 @@ describe('App', () => {
     const selfMade = catalog.presets.filter((p) => p.source.kind === 'claude')
     expect(selfMade.length).toBeGreaterThan(0)
     expect(screen.queryByText(/出典/)).not.toBeInTheDocument()
+  })
+
+  it('いちばん下に Amazon の商品の文字のリンク 3 本と断り書きがあり、画像は無い（logs/decisions.md 2026-11-29）', () => {
+    render(<App />)
+    const shop = screen.getByRole('region', { name: '印刷して残すなら' })
+    const links = within(shop).getAllByRole('link')
+    expect(links).toHaveLength(amazonProducts.length)
+    links.forEach((link, i) => {
+      expect(link).toHaveAttribute(
+        'href',
+        `https://www.amazon.co.jp/dp/${amazonProducts[i]?.asin}?tag=${AMAZON_ASSOCIATE_TAG}`,
+      )
+      expect(link).toHaveAttribute('rel', expect.stringContaining('sponsored'))
+    })
+    expect(within(shop).getByText(AMAZON_DISCLAIMER)).toBeInTheDocument()
+    expect(within(shop).queryByRole('img')).not.toBeInTheDocument()
   })
 
   it('ユーザー提供のスタイルのカードには出典の行が出ない', () => {
