@@ -10,6 +10,25 @@
 
 ---
 
+### 2026-11-29：Amazon の候補は「加工した写真を印刷して残す」物の 3 つ（Claude の選び。ユーザーの OK 待ちは TODO.md の W4）
+
+- 選んだ物（2026-11-29 に Amazon の商品ページで在庫ありを確かめた。値段はその日の物）：キヤノン SELPHY CP1500 ホワイト（`B0B5ZZPSDL`、22,000 円）／
+  富士フイルム instax mini Link3 クレイホワイト（`B0DDPPW5VS`、14,100 円）／ナカバヤシ フエルアルバム ドゥファビネ L サイズ 黒台紙（`B075SSKJ76`、3,300 円）
+- 選んだ理由：このアプリの出力は画面の中の画像なので、その次にする「印刷する・貼る」に寄せた。値段の幅（1 万円台・2 万円台・3 千円台）を散らした。アルバムは画面の「黒い台紙に白いペン」と同じ見た目の物にした
+- リンクの形は writing の note と同じ `https://www.amazon.co.jp/dp/<商品の番号>?tag=kichiden-22`（紹介の印は writing の `voice/note.md` 17 番）。このアプリだけの印を作るかは公開後
+- 置き場所の案：画面のいちばん下（お気に入り・最近使った設定の下）に文字のリンク 3 本と断り書き。別の案はコピーのボタンのすぐ下。下を勧めたのは、使う流れのじゃまをしないため
+- 断り書きの「［名前］」は「当サイト」で仮置き
+
+### 2026-11-29：Windows の手元では Impeccable の検出器が動かない／`look.mjs lint` の npx が時間切れになる
+
+- `look.mjs detect` は、Playwright の Chromium（`ms-playwright/chromium-1243`）を Impeccable に渡すと「サイド バイ サイド構成が正しくない（os error 14001）」で起動できなかった。`shoot` は同じ手元で動く。
+  原因は確かめていない（Visual C++ の再頒布パッケージの不足が多い原因とされる）。この日は検出器なしで点検役だけを当てた
+- `look.mjs lint` は中の `npx` が `spawnSync npx ETIMEDOUT` で止まった。`npx --yes @google/design.md@0.4.0 lint DESIGN.md` を直接、時間を長めにして回すと通った（出力は空、終了コード 0）
+- `vitest run` は、ほかの会話が同じ手元で重い作業をしていると「Timeout waiting for worker to respond」で落ちる。`npx vitest run --maxWorkers=2` で通った
+- Python で Windows のファイルを書き直すと、改行が LF から CRLF に変わり差分が全行になる。書き換えは Edit の道具で行う（どうしても Python のときは `newline=''` を付ける）
+
+---
+
 ### 2026-10-29：GitHub Pages のままでも Amazon のリンクは置ける見込み。AdSense は住所を移してから
 
 ユーザーの問い「GitHub Pages では Amazon のリンクや AdSense を載せられないのか、Vercel の無料版はだめだったか」に答えるために調べたこと（一次の文書、2026-10-29 に確認）。

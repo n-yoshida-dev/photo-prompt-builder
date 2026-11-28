@@ -64,11 +64,11 @@ describe('App', () => {
     expect(promptText()).not.toContain(presetBase('diorama'))
   })
 
-  it('Claude の自作のスタイルのカードには「出典：Claude の自作」が出る', () => {
+  it('Claude の自作のスタイルのカードには出典の行が出ない（logs/decisions.md 2026-10-29）', () => {
     render(<App />)
     const selfMade = catalog.presets.filter((p) => p.source.kind === 'claude')
     expect(selfMade.length).toBeGreaterThan(0)
-    expect(screen.getAllByText('出典：Claude の自作')).toHaveLength(selfMade.length)
+    expect(screen.queryByText(/出典/)).not.toBeInTheDocument()
   })
 
   it('ユーザー提供のスタイルのカードには出典の行が出ない', () => {

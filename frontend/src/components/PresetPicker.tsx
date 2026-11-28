@@ -63,7 +63,8 @@ export function PresetPicker({ presets, samples, originals, selectedId, onSelect
                   />
                 )}
                 {/* 出典はラベルの外に置く（中に置くとリンクの文字までラジオの名前として読み上げられる） */}
-                {preset.source.kind !== 'user' && <PresetCredit source={preset.source} />}
+                {/* 出すのは Web 原文だけ。Claude の自作には出さない（logs/decisions.md 2026-10-29） */}
+                {preset.source.kind === 'web' && <PresetCredit source={preset.source} />}
               </div>
             </div>
           )
@@ -100,10 +101,10 @@ function SampleOriginals({ originals }: { originals: SampleOriginal[] }) {
   )
 }
 
-// Web 原文と Claude の自作のプリセットの出典。ユーザー提供のものには出さない
-// Web 原文は作者・ライセンス・書き換えたことを出し、CC BY 4.0 と MIT の表示を、アプリを使う人の目に届く形で満たす（logs/decisions.md 2026-10-03）
+// Web 原文のプリセットの出典。ユーザー提供と Claude の自作には出さない（logs/decisions.md 2026-10-29）
+// 作者・ライセンス・書き換えたことを出し、CC BY 4.0 と MIT の表示を、アプリを使う人の目に届く形で満たす（logs/decisions.md 2026-10-03）
 function PresetCredit({ source }: { source: PresetSource }) {
-  if (source.kind !== 'web' || source.url === undefined) {
+  if (source.url === undefined) {
     return <p className="preset-credit">出典：{source.label}</p>
   }
   return (
