@@ -13,7 +13,7 @@
 
 ## 画面構成（1 画面）
 
-上から順に次の 5 つ。広い画面では左に操作、右に生成プロンプトの 2 列（`logs/decisions.md` 2026-10-03「2 列」）。スマホでは上から順に縦に並ぶ。
+上から順に次の 6 つ。広い画面では左に操作、右に生成プロンプトの 2 列（`logs/decisions.md` 2026-10-03「2 列」）。スマホでは上から順に縦に並ぶ。
 細部（最近使った設定 5 を左の列に置く、右の列をスクロールしても残す）は Claude が実装した形で、`TODO.md`「確認待ち」で確かめている。
 
 1. **スタイル**：プリセットをカードで選ぶ（1 つだけ）。外部由来のプリセットは、カードに出典（作者名・ライセンス・リンク）を出す。Claude の自作とユーザー提供のプリセットには出典の行を出さない（自作は `logs/decisions.md` 2026-10-29）
@@ -280,7 +280,7 @@ function buildPrompt(selection: Selection, catalog?: Catalog): string
 | `affiliate/amazonUrl.ts` | 商品の番号と紹介の印から商品ページの住所を作る純粋関数 | React・DOM を import しない |
 | `prompt/buildPrompt.ts` | プロンプト組み立ての純粋関数 | React・DOM・localStorage を import しない |
 | `storage/recent.ts` `storage/favorites.ts` | 最近使った設定とお気に入りの保存・復元 | localStorage を触るのはここだけ |
-| `components/` | 画面 | 上の 3 つを呼ぶだけ |
+| `components/` | 画面 | 上のデータと純粋関数を呼ぶだけ |
 
 Qiita の実験で英文を差し替えるとき、UI を触らずに済むように分ける。
 
