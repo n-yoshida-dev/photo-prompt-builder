@@ -28,6 +28,8 @@
    （`logs/decisions.md` 2026-10-03）。「写真は開いた先の画面で添付します」と書く
 5. **お気に入りと最近使った設定**：お気に入りは、今の設定に名前を付けて保存し、一覧から呼び出す（`logs/decisions.md` 2026-10-03。下の「保存（お気に入り）」）。
    その下に最近使った設定（直近 5 件。クリックで復元）。お気に入りの画面の形は Claude の案で、ユーザーが画像を見て「OK」と答えた（`logs/decisions.md` 2026-10-10）
+6. **印刷して残すなら**：画面のいちばん下に、罫線 1 本で分けて Amazon の商品 3 つへの文字のリンクと、アソシエイトの断り書き（`logs/decisions.md` 2026-11-29）。
+   Amazon の画像・スクリプトは読み込まない（開いただけでは Amazon と通信しない）。値段は変わるので出さない
 
 ## プリセット（今は 11 本。採った 6 案はすべてコードに入った）
 
@@ -274,6 +276,8 @@ function buildPrompt(selection: Selection, catalog?: Catalog): string
 | `data/presets.ts` `data/preserve.ts` `data/toggles.ts` `data/choices.ts` `data/headings.ts` `data/catalog.ts` | マスタデータ。英文（見出しを含む）はここだけに置く。`catalog.ts` は一式をまとめるだけ | 定数のみ |
 | `data/aiSites.ts` | 「開く」ボタンの行き先（サイト名・URL・プロンプトを載せるクエリ名）。プロンプトを載せるのは `promptParam` のあるサイト（ChatGPT）だけ | 定数のみ |
 | `data/samples.ts` | スタイルの見本画像のファイル名・元の写真・画像の説明（alt）。画像そのものは `frontend/public/samples/` | 定数のみ |
+| `data/amazonProducts.ts` | 画面の下に置く Amazon の商品（番号・名前・一文）、紹介の印、断り書き | 定数のみ |
+| `affiliate/amazonUrl.ts` | 商品の番号と紹介の印から商品ページの住所を作る純粋関数 | React・DOM を import しない |
 | `prompt/buildPrompt.ts` | プロンプト組み立ての純粋関数 | React・DOM・localStorage を import しない |
 | `storage/recent.ts` `storage/favorites.ts` | 最近使った設定とお気に入りの保存・復元 | localStorage を触るのはここだけ |
 | `components/` | 画面 | 上の 3 つを呼ぶだけ |

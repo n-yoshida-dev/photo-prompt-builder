@@ -955,6 +955,63 @@ body {
   }
 }
 
+/* ---- 画面のいちばん下：印刷して残すなら（Amazon の文字のリンク） ----
+   使う流れの後ろに静かに置く。罫線 1 本で道具の部分と分け、見出しは履歴より一段小さくする。
+   画像・ボタンの形にしない（台紙より目立たせないため。DESIGN.md「見どころ」） */
+
+.app-footer {
+  max-width: 44rem;
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.shop-heading {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.shop-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shop-list > li {
+  display: grid;
+}
+
+/* 押せる高さを取るため、上下に少し余白を持たせる */
+.shop-link {
+  justify-self: start;
+  padding-block: 0.25rem;
+  color: var(--ink);
+  font-size: 0.925rem;
+  text-underline-offset: 0.2em;
+}
+
+.shop-note,
+.shop-disclaimer {
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+  text-wrap: balance;
+  word-break: auto-phrase;
+}
+
+.shop-disclaimer {
+  margin: 1rem 0 0;
+}
+
+@media (hover: hover) {
+  .shop-link:hover {
+    color: var(--cloth);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

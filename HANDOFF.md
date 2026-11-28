@@ -32,7 +32,7 @@
 公開まで残り 0 件（上から「フェーズ3：公開」の節まで） / 0 open until release
 回答待ち：1 件（回答済み 27 件） / Waiting: 1 open, 27 answered
 保留（合計に含めない）：2 件（済み 0 件） / On hold (not in total): 2 open, 0 done
-公開後（合計に含めない）：4 件（済み 6 件） / After release (not in total): 4 open, 6 done
+公開後（合計に含めない）：3 件（済み 7 件） / After release (not in total): 3 open, 7 done
 
 前回の区切り（2026-11-29）から：完了 +0 件、タスクの数 +0 件 / Since last checkpoint (2026-11-29): done +0, tasks +0
 ```
@@ -48,9 +48,9 @@
 - X（SNS）の宣伝文の案は 2026-10-20 に会話で渡した（リポジトリには置いていない）
 - ドメインは買わず、GitHub Pages のままにすると決めた（`logs/decisions.md` 2026-10-29。10-24 の omoide-prompt.com の決定を置き換え）。専用ドメインへの移行と AdSense は TODO.md「保留」H1・H2。
   X の宣伝は今の住所でしてよい
-- 「出典：Claude の自作」の行は外した（`fix/remove-claude-credit`）
-- Amazon の商品 3 つ・置き場所・リポジトリの説明文・GoatCounter の案は、2026-11-29 にユーザーが「全部 OK」。説明文とホームページの欄は入れた。
-  GoatCounter はユーザーの登録待ち（TODO.md の W6）
+- 「出典：Claude の自作」の行は外した（PR #61）。画面のいちばん下に Amazon の商品 3 つへの文字のリンクと断り書きを置いた（`feat/amazon-links`。開いただけでは Amazon と通信しない）。
+  リポジトリの説明文とホームページの欄は入れた
+- 開かれた回数を数える GoatCounter は、案に「全部 OK」をもらい、ユーザーの登録待ち（TODO.md の W6）。サイトのコードが来たら入れる
 - 「公開後」の残りのうち、ユーザーが決めることはアプリの無いスマホで Gemini の Web 版を開くか・ライセンス
 - 2026-11-29 から手元は Windows（以前は WSL）。`~/.cache/photo-prompt-builder/tools/` は Windows 側に無い。手元の落とし穴は KNOWLEDGE.md 2026-11-29
 - プリセット・保持文・トグルの文を変えると `samples.test.ts` が落ちる。そのときは見本を作り直す（手順は `docs/sample-images.md`、道具は `~/.cache/photo-prompt-builder/tools/`。KNOWLEDGE.md 2026-10-11）
@@ -58,7 +58,7 @@
 
 ## 次セッションで最初にやること
 
-1. 「今の GitHub Pages のまま、Amazon アソシエイトのリンクを画面に置く」を `feat/amazon-links` で進める
-   （商品の番号と置き場所は KNOWLEDGE.md 2026-11-29。画面のいちばん下に文字のリンクだけ。画面を変えるので `apps-workflow:look` の B を通す）
+1. W6 の答え（GoatCounter のサイトのコード）が来ていれば、TODO.md「公開後」の GoatCounter のタスクを `feat/goatcounter` で進める（画面に 1 行足すので `apps-workflow:look` の B を通す）。
+   来ていなければ、「公開後」の残り（Gemini の Web 版・ライセンス）はユーザーが決めることなので、待つ
 
 `TODO.md` の先頭と一致させる。書くのは最初の一手だけで、一覧は `TODO.md` が持つ。
