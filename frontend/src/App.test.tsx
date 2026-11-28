@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 import { aiSites } from './data/aiSites'
+import { ANALYTICS_NOTICE } from './data/analytics'
 import { AMAZON_ASSOCIATE_TAG, AMAZON_DISCLAIMER, amazonProducts } from './data/amazonProducts'
 import { catalog } from './data/catalog'
 import { defaultSelection } from './prompt/selection'
@@ -86,6 +87,11 @@ describe('App', () => {
     })
     expect(within(shop).getByText(AMAZON_DISCLAIMER)).toBeInTheDocument()
     expect(within(shop).queryByRole('img')).not.toBeInTheDocument()
+  })
+
+  it('開かれた回数を数えていることを、いちばん下に出す', () => {
+    render(<App />)
+    expect(screen.getByText(ANALYTICS_NOTICE)).toBeInTheDocument()
   })
 
   it('ユーザー提供のスタイルのカードには出典の行が出ない', () => {

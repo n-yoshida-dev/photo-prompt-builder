@@ -29,7 +29,8 @@
 5. **お気に入りと最近使った設定**：お気に入りは、今の設定に名前を付けて保存し、一覧から呼び出す（`logs/decisions.md` 2026-10-03。下の「保存（お気に入り）」）。
    その下に最近使った設定（直近 5 件。クリックで復元）。お気に入りの画面の形は Claude の案で、ユーザーが画像を見て「OK」と答えた（`logs/decisions.md` 2026-10-10）
 6. **印刷して残すなら**：画面のいちばん下に、罫線 1 本で分けて Amazon の商品 3 つへの文字のリンクと、アソシエイトの断り書き（`logs/decisions.md` 2026-11-29）。
-   Amazon の画像・スクリプトは読み込まない（開いただけでは Amazon と通信しない）。値段は変わるので出さない
+   Amazon の画像・スクリプトは読み込まない（開いただけでは Amazon と通信しない）。値段は変わるので出さない。
+   その下に「開かれた回数を数えています（Cookie なし）」の一文。公開版は開くと GoatCounter に 1 件送る（`data/analytics.ts`。命令が送るのはページの住所・題名・前にいたページ・画面の幅・ロボットかどうか。ブラウザの種類と IP アドレスは通信の仕組みで届く。選択やプロンプトは住所に載せていないので送らない。2026-11-29 に `count.v5.js` の中身で確かめた）
 
 ## プリセット（今は 11 本。採った 6 案はすべてコードに入った）
 
@@ -278,6 +279,7 @@ function buildPrompt(selection: Selection, catalog?: Catalog): string
 | `data/samples.ts` | スタイルの見本画像のファイル名・元の写真・画像の説明（alt）。画像そのものは `frontend/public/samples/` | 定数のみ |
 | `data/amazonProducts.ts` | 画面の下に置く Amazon の商品（番号・名前・一文）、紹介の印、断り書き | 定数のみ |
 | `affiliate/amazonUrl.ts` | 商品の番号と紹介の印から商品ページの住所を作る純粋関数 | React・DOM を import しない |
+| `data/analytics.ts` `analytics/loadGoatCounter.ts` | 開かれた回数を数える GoatCounter の設定と、命令をページに足す関数（公開用に作ったときだけ `main.tsx` が呼ぶ） | 外部への通信はこの 1 つだけ |
 | `prompt/buildPrompt.ts` | プロンプト組み立ての純粋関数 | React・DOM・localStorage を import しない |
 | `storage/recent.ts` `storage/favorites.ts` | 最近使った設定とお気に入りの保存・復元 | localStorage を触るのはここだけ |
 | `components/` | 画面 | 上のデータと純粋関数を呼ぶだけ |

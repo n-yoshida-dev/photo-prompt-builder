@@ -30,7 +30,7 @@
 ████████████████████  100%     0 / 4     フェーズ3：公開
 ████████████████████  100%     0 / 31    合計 / Total
 公開まで残り 0 件（上から「フェーズ3：公開」の節まで） / 0 open until release
-回答待ち：1 件（回答済み 27 件） / Waiting: 1 open, 27 answered
+回答待ち：1 件（回答済み 28 件） / Waiting: 1 open, 28 answered
 保留（合計に含めない）：2 件（済み 0 件） / On hold (not in total): 2 open, 0 done
 公開後（合計に含めない）：3 件（済み 7 件） / After release (not in total): 3 open, 7 done
 
@@ -50,7 +50,8 @@
   X の宣伝は今の住所でしてよい
 - 「出典：Claude の自作」の行は外した（PR #61）。画面のいちばん下に Amazon の商品 3 つへの文字のリンクと断り書きを置いた（`feat/amazon-links`。開いただけでは Amazon と通信しない）。
   リポジトリの説明文とホームページの欄は入れた
-- 開かれた回数を数える GoatCounter は、案に「全部 OK」をもらい、ユーザーの登録待ち（TODO.md の W6）。サイトのコードが来たら入れる
+- 開かれた回数を数える GoatCounter（サイトのコード `omoide-prompt`）を入れた（`feat/goatcounter`）。公開版で数えられるかはユーザーの確かめ待ち（TODO.md の W8）。
+  公開版の外部への通信は GoatCounter の 2 件だけ（KNOWLEDGE.md 2026-11-29）
 - 「公開後」の残りのうち、ユーザーが決めることはアプリの無いスマホで Gemini の Web 版を開くか・ライセンス
 - 2026-11-29 から手元は Windows（以前は WSL）。`~/.cache/photo-prompt-builder/tools/` は Windows 側に無い。手元の落とし穴は KNOWLEDGE.md 2026-11-29
 - プリセット・保持文・トグルの文を変えると `samples.test.ts` が落ちる。そのときは見本を作り直す（手順は `docs/sample-images.md`、道具は `~/.cache/photo-prompt-builder/tools/`。KNOWLEDGE.md 2026-10-11）
@@ -58,7 +59,7 @@
 
 ## 次セッションで最初にやること
 
-1. W6 の答え（GoatCounter のサイトのコード）が来ていれば、TODO.md「公開後」の GoatCounter のタスクを `feat/goatcounter` で進める（画面に 1 行足すので `apps-workflow:look` の B を通す）。
-   来ていなければ、「公開後」の残り（Gemini の Web 版・ライセンス）はユーザーが決めることなので、待つ
+1. W8 の答えが「出た」なら、GoatCounter のタスクを `[x]` にする。「出ない」なら、広告を止める機能や数える命令の読み込みを、公開版の通信で調べる。
+   「公開後」の残り（Gemini の Web 版・ライセンス）はユーザーが決めることなので、待つ
 
 `TODO.md` の先頭と一致させる。書くのは最初の一手だけで、一覧は `TODO.md` が持つ。
