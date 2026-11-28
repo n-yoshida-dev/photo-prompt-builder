@@ -43,7 +43,7 @@ export type PresetSourceKind = 'user' | 'web' | 'claude'
 // 英文の出どころ。外部由来の文は出典と確認日を持つ（../CLAUDE.md のマスタデータの扱い）
 export type PresetSource = {
   kind: PresetSourceKind
-  label: string // 出典の名前（web なら「作者 — 作品名」、claude なら「Claude の自作」。カードにそのまま出る）
+  label: string // 出典の名前（web なら「作者 — 作品名」、claude なら「Claude の自作」。カードに出すのは web だけ）
   url?: string // 公開されている出典の URL（ユーザー提供・自作なら無し）
   license?: string // 利用条件（例：CC BY 4.0）
   licenseUrl?: string // 利用条件の本文へのリンク。全文を同梱するものはアプリ内のファイルを指す
