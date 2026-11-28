@@ -7,6 +7,7 @@ import { PromptView } from './components/PromptView'
 import { RecentList } from './components/RecentList'
 import { ShopLinks } from './components/ShopLinks'
 import { aiSites } from './data/aiSites'
+import { ANALYTICS_NOTICE } from './data/analytics'
 import { amazonProducts } from './data/amazonProducts'
 import { catalog } from './data/catalog'
 import { presetSamples, sampleOriginals } from './data/samples'
@@ -137,6 +138,8 @@ function App() {
       {/* 使う流れの後ろ、画面のいちばん下に置く（logs/decisions.md 2026-11-29） */}
       <footer className="app-footer">
         <ShopLinks products={amazonProducts} />
+        {/* 開かれた回数を数えていることを知らせる（README と同じ一文） */}
+        <p className="app-notice">{ANALYTICS_NOTICE}</p>
       </footer>
     </div>
   )

@@ -1006,6 +1006,16 @@ body {
   margin: 1rem 0 0;
 }
 
+/* 開かれた回数を数えている知らせ。断り書きと同じ補足の文字。
+   Amazon の欄の続きに読まれないよう、断り書きから見出しと同じだけ離す */
+.app-notice {
+  margin: 1rem 0 0;
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+  text-wrap: balance;
+  word-break: auto-phrase;
+}
+
 @media (hover: hover) {
   .shop-link:hover {
     color: var(--cloth);

@@ -10,6 +10,13 @@
 
 ---
 
+### 2026-11-29：GoatCounter の入れ方（Claude の設計）
+
+- 公式の文書の版を固定した命令 `count.v5.js` に、照合の値（SRI。命令が書き換えられていたらブラウザが実行しない）を付けた。版の住所と照合の値は `data/analytics.ts`。版を上げるときは https://www.goatcounter.com/help/countjs-versions から両方写す
+- 命令は `index.html` に書かず、公開用に作ったとき（`import.meta.env.PROD`）だけ `main.tsx` が足す。開発サーバーとテストでは読み込まない。比べた OSS：Samfundet4（環境変数から作り、画面の部品の中で読み込む）、steam-review-editor（`window.goatcounter` に送り先を置いてから命令を足す）、静的なサイト（HTML に 1 行）
+- `vite preview`（手元の公開用の作り）では命令を読み込むので、撮影の「外部への通信」は 1 件（`gc.zgo.at`）になる。localhost では命令が数えないので、送信は出ない
+- 広告を止める機能（Safari のコンテンツブロッカーなど）が入った端末では数えられない。数字は実際より少なめに出る
+
 ### 2026-11-29：Amazon のリンクの作り（Claude の設計）
 
 - 商品・紹介の印・断り書きは `data/amazonProducts.ts`、住所づくりは `affiliate/amazonUrl.ts`（純粋関数。番号の形が違えば止める）。品切れのときはデータの 1 件を差し替えるだけ
@@ -514,6 +521,7 @@ apps 全体のデザイン改善の試行（Beads ops-ard。進め方は `~/work
   色は `src/index.css` の `:root` に名前付きで置き、暗い画面設定では値だけを差し替える。広い画面では左に操作・右に台紙（sticky）、スマホでは SPEC の順に縦に並ぶ
 - **Web フォントを使わない理由**：Google Fonts などを読むと外部への通信が生まれ、「写真が端末の外に出ない」を通信の記録で確かめるときに紛れる。
   外部への通信を 0 にしておけば、「外への通信が無い」ことがそのまま証拠になる
+  （2026-11-29 から、公開版の外部への通信は GoatCounter の 2 件だけ：命令の読み込み `gc.zgo.at` と、数えた 1 件の送信 `omoide-prompt.goatcounter.com`。下の 2026-11-29 の節）
 - スタイルのカードとラジオは中身を本物の `input type="radio"` にし、見た目だけを CSS で変えた（キーボードと読み上げでそのまま使える）
 
 ### 2026-09-29：写真が外に出ないことは、Playwright で通信を記録して確かめる
