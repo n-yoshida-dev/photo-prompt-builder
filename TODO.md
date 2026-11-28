@@ -254,7 +254,7 @@ PR を作るときは、この行を PR 本文の「完了条件」に引き、�
 ## 確認待ち（本人）
 
 - [ ] W8【作業】公開版を iPhone で開き、GoatCounter の画面に 1 件出るかを見る（頼んだ日 2026-11-29）
-  やってほしいこと：iPhone で https://n-yoshida-dev.github.io/photo-prompt-builder/ を 1 回開き、10 秒ほどしてから https://omoide-prompt.goatcounter.com を開いて、数が 1 以上か「出た」「出ない」で返す
+  やってほしいこと：iPhone で https://n-yoshida-dev.github.io/photo-prompt-builder/ を 1 回開き、10 秒ほどしてから https://omoide-prompt.goatcounter.com を開いて、数が 1 以上か「出た」「出ない」で返す（広告を止める機能を入れているなら、切ってから開く。入っていると数えられない）
 - [x] W6【作業】開かれた回数を数える GoatCounter に登録する（頼んだ日 2026-11-29）
   やってほしいこと：W4 と同じ画面の手順で https://www.goatcounter.com/signup から登録し、決めたサイトのコード（`<コード>.goatcounter.com` の `<コード>`）を会話に返す
   2026-11-29：案の画面の 3 番（手順とコードの案 `omoide-prompt`）は、W4 と同じ「全部 OK」をもらった。登録そのものはまだ

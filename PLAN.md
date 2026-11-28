@@ -46,7 +46,7 @@
   子どもの写真をサーバーに置かない設計を最初から確定させる意味もある
 - フロントは既定どおり React + TypeScript（strict）+ Vite。**静的サイト**として GitHub Pages に置く
   （静的サイト＝サーバー側で計算せず、HTML/JS のファイルをそのまま配るだけのサイト。無料で置けて壊れにくい）
-- React Router / React Hook Form / Zod / TanStack Query / Recharts は使わない。画面は 1 枚、フォームはトグルだけ、通信無し
+- React Router / React Hook Form / Zod / TanStack Query / Recharts は使わない。画面は 1 枚、フォームはトグルだけ、通信無し（2026-11-29 から公開版の GoatCounter だけは除く）
 - テストは Vitest。**プロンプト組み立て関数を「純粋関数」にして単体テストで検算する**
   （純粋関数＝同じ入力なら必ず同じ出力を返し、画面や保存領域に触らない関数。テストが書きやすい）
 - CSS は既存アプリ（skill-matrix / babyfood-check）と同じく素の CSS。Tailwind 等は入れない
