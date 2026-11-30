@@ -54,4 +54,6 @@ npm run format:check && npm run lint && npm run typecheck && npm run test && npm
 
 ## ライセンス
 
-未定。公開時に決める
+[MIT](LICENSE)。
+
+ただし [`docs/web-prompts.md`](docs/web-prompts.md) に記録として残している Web の原文は、それぞれの作者のものです（著作権表示と許諾文は [`docs/third-party-notices.txt`](docs/third-party-notices.txt)）。
