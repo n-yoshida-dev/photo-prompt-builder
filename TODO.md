@@ -246,15 +246,17 @@ PR を作るときは、この行を PR 本文の「完了条件」に引き、�
 - [x] Claude の自作のカードから「出典：Claude の自作」の行を外す（`logs/decisions.md` 2026-10-29）。Web 原文のカードの出典はそのまま出す
   完了条件：Claude の自作のカードに出典の行が無く、Web 原文のカードには今までどおり出ている。SPEC.md「画面構成」1・README の該当の一文が今の動きに合っている
   2026-11-29：`fix/remove-claude-credit` で、出典の行を出すのを Web 原文のカードだけにした（今は Web 原文のカードが無いので、どのカードにも出ない）。SPEC.md・README・DESIGN.md を合わせた
-- [ ] 開かれた回数を数える仕組み（GoatCounter。Cookie なし）を入れる（ops の収益化の会話の 2026-11-29 の決定の要旨「数える仕組みは、値を入力しないこのアプリにだけ入れる。登録は本人の操作」。ops に記録）。サイトのコードは `omoide-prompt`（W6）
+- [x] 開かれた回数を数える仕組み（GoatCounter。Cookie なし）を入れる（ops の収益化の会話の 2026-11-29 の決定の要旨「数える仕組みは、値を入力しないこのアプリにだけ入れる。登録は本人の操作」。ops に記録）。サイトのコードは `omoide-prompt`（W6）
   完了条件：公開版を開くと GoatCounter に 1 件数えられ（本人が GoatCounter の画面で確かめる）、README と画面に「開かれた回数を数えています（Cookie なし）」があり、
   KNOWLEDGE.md の「外部への通信は 0」の記録が「GoatCounter の 2 件だけ」に直っている
   2026-11-29：`feat/goatcounter` で入れた（画面の下の一文・README・KNOWLEDGE.md・DESIGN.md を直した）。公開版で 1 件数えられるかの確かめ待ち：W8
+  2026-12-01：GoatCounter の画面に 1 件出た（W8）
 
 ## 確認待ち（本人）
 
-- [ ] W8【作業】公開版を iPhone で開き、GoatCounter の画面に 1 件出るかを見る（頼んだ日 2026-11-29）
+- [x] W8【作業】公開版を iPhone で開き、GoatCounter の画面に 1 件出るかを見る（頼んだ日 2026-11-29）
   やってほしいこと：iPhone で https://n-yoshida-dev.github.io/photo-prompt-builder/ を 1 回開き、10 秒ほどしてから https://omoide-prompt.goatcounter.com を開いて、数が 1 以上か「出た」「出ない」で返す（広告を止める機能を入れているなら、切ってから開く。入っていると数えられない）
+  → 答え：2026-12-01 GoatCounter の画面の画像で返答。直近 1 週間で 1 件（ページ /photo-prompt-builder、Chrome・Windows・日本）。iPhone からの分ではなく、PC から開いた 1 件
 - [x] W6【作業】開かれた回数を数える GoatCounter に登録する（頼んだ日 2026-11-29）
   やってほしいこと：W4 と同じ画面の手順で https://www.goatcounter.com/signup から登録し、決めたサイトのコード（`<コード>.goatcounter.com` の `<コード>`）を会話に返す
   2026-11-29：案の画面の 3 番（手順とコードの案 `omoide-prompt`）は、W4 と同じ「全部 OK」をもらった。登録そのものはまだ

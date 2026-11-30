@@ -19,7 +19,7 @@
 ## 進捗
 
 ```
-進捗（TODO.md より自動集計・2026-11-29） / Progress from TODO.md
+進捗（TODO.md より自動集計・2026-12-01） / Progress from TODO.md
 
                      完了率  残り/全体  フェーズ   (done %, open/total, phase)
 ████████████████████  100%     0 / 3     フェーズ0：立ち上げ（2026-09-06、apps 直下のセッションで実施）
@@ -30,9 +30,9 @@
 ████████████████████  100%     0 / 4     フェーズ3：公開
 ████████████████████  100%     0 / 31    合計 / Total
 公開まで残り 0 件（上から「フェーズ3：公開」の節まで） / 0 open until release
-回答待ち：1 件（回答済み 28 件） / Waiting: 1 open, 28 answered
+回答待ち：0 件（回答済み 29 件） / Waiting: 0 open, 29 answered
 保留（合計に含めない）：2 件（済み 0 件） / On hold (not in total): 2 open, 0 done
-公開後（合計に含めない）：3 件（済み 7 件） / After release (not in total): 3 open, 7 done
+公開後（合計に含めない）：2 件（済み 8 件） / After release (not in total): 2 open, 8 done
 
 前回の区切り（2026-11-29）から：完了 +0 件、タスクの数 +0 件 / Since last checkpoint (2026-11-29): done +0, tasks +0
 ```
@@ -50,7 +50,8 @@
   X の宣伝は今の住所でしてよい
 - 「出典：Claude の自作」の行は外した（PR #61）。画面のいちばん下に Amazon の商品 3 つへの文字のリンクと断り書きを置いた（`feat/amazon-links`。開いただけでは Amazon と通信しない）。
   リポジトリの説明文とホームページの欄は入れた
-- 開かれた回数を数える GoatCounter（サイトのコード `omoide-prompt`）を入れた（`feat/goatcounter`）。公開版で数えられるかはユーザーの確かめ待ち（TODO.md の W8）。
+- 開かれた回数を数える GoatCounter（サイトのコード `omoide-prompt`）を入れた（PR #63）。2026-12-01 に GoatCounter の画面で 1 件数えられたのを確かめた。
+  数えた結果は https://omoide-prompt.goatcounter.com （ユーザーのログインが要る）。
   公開版の外部への通信は GoatCounter の 2 件だけ（KNOWLEDGE.md 2026-11-29）
 - 「公開後」の残りのうち、ユーザーが決めることはアプリの無いスマホで Gemini の Web 版を開くか・ライセンス
 - 2026-11-29 から手元は Windows（以前は WSL）。`~/.cache/photo-prompt-builder/tools/` は Windows 側に無い。手元の落とし穴は KNOWLEDGE.md 2026-11-29
@@ -59,7 +60,6 @@
 
 ## 次セッションで最初にやること
 
-1. W8 の答えが「出た」なら、GoatCounter のタスクを `[x]` にする。「出ない」なら、広告を止める機能や数える命令の読み込みを、公開版の通信で調べる。
-   「公開後」の残り（Gemini の Web 版・ライセンス）はユーザーが決めることなので、待つ
+1. 「公開後」の残り（アプリの無いスマホで Gemini の Web 版を開くか・ライセンス）はユーザーが決めることなので、ユーザーが選ぶまで待つ
 
 `TODO.md` の先頭と一致させる。書くのは最初の一手だけで、一覧は `TODO.md` が持つ。
