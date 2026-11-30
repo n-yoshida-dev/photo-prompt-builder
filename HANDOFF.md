@@ -32,9 +32,9 @@
 公開まで残り 0 件（上から「フェーズ3：公開」の節まで） / 0 open until release
 回答待ち：0 件（回答済み 29 件） / Waiting: 0 open, 29 answered
 保留（合計に含めない）：2 件（済み 0 件） / On hold (not in total): 2 open, 0 done
-公開後（合計に含めない）：2 件（済み 8 件） / After release (not in total): 2 open, 8 done
+公開後（合計に含めない）：1 件（済み 9 件） / After release (not in total): 1 open, 9 done
 
-前回の区切り（2026-11-29）から：完了 +0 件、タスクの数 +0 件 / Since last checkpoint (2026-11-29): done +0, tasks +0
+前回の区切り（2026-12-01）から：完了 +0 件、タスクの数 +0 件 / Since last checkpoint (2026-12-01): done +0, tasks +0
 ```
 
 ## 現在地
@@ -53,13 +53,13 @@
 - 開かれた回数を数える GoatCounter（サイトのコード `omoide-prompt`）を入れた（PR #63）。2026-12-01 に GoatCounter の画面で 1 件数えられたのを確かめた。
   数えた結果は https://omoide-prompt.goatcounter.com （ユーザーのログインが要る）。
   公開版の外部への通信は GoatCounter の 2 件だけ（KNOWLEDGE.md 2026-11-29）
-- 「公開後」の残りのうち、ユーザーが決めることはアプリの無いスマホで Gemini の Web 版を開くか・ライセンス
+- ライセンスは MIT にした（`logs/decisions.md` 2026-12-01）。「公開後」の残りのうち、ユーザーが決めることはアプリの無いスマホで Gemini の Web 版を開くかだけ
 - 2026-11-29 から手元は Windows（以前は WSL）。`~/.cache/photo-prompt-builder/tools/` は Windows 側に無い。手元の落とし穴は KNOWLEDGE.md 2026-11-29
 - プリセット・保持文・トグルの文を変えると `samples.test.ts` が落ちる。そのときは見本を作り直す（手順は `docs/sample-images.md`、道具は `~/.cache/photo-prompt-builder/tools/`。KNOWLEDGE.md 2026-10-11）
 - 画面を変えるときの点検は `/apps-workflow:look` の B。画面全体を撮るときは `look.mjs shoot --setup ~/.cache/photo-prompt-builder/tools/setup-full.mjs`（お気に入り・最近使った設定を入れて撮る）
 
 ## 次セッションで最初にやること
 
-1. 「公開後」の残り（アプリの無いスマホで Gemini の Web 版を開くか・ライセンス）はユーザーが決めることなので、ユーザーが選ぶまで待つ
+1. 「公開後」の残り（アプリの無いスマホで Gemini の Web 版を開くか）はユーザーが決めることなので、ユーザーが選ぶまで待つ
 
 `TODO.md` の先頭と一致させる。書くのは最初の一手だけで、一覧は `TODO.md` が持つ。

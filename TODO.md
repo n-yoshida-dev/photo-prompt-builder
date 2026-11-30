@@ -241,8 +241,9 @@ PR を作るときは、この行を PR 本文の「完了条件」に引き、�
   完了条件：直し方（または今のままにすること）が `logs/decisions.md` にあり、直すなら iPhone で選び直しても下のカードがずれない
 - [ ] Gemini のアプリの無いスマホで、開くボタンが App Store・Google Play でなく Web 版を開くようにするか（2026-10-20 の受け入れレビューの確認したい点。今は Claude の設計でストアに飛ぶ。KNOWLEDGE.md 2026-10-20）
   完了条件：Web 版を開くようにするか今のままかが `logs/decisions.md` にあり、Web 版にするならアプリの無い iPhone で Web 版が開く
-- [ ] README の「ライセンス」（今は「未定。公開時に決める」）を決める
+- [x] README の「ライセンス」（今は「未定。公開時に決める」）を決める
   完了条件：README の「ライセンス」に決めたライセンスか「定めない（すべての権利を留保）」が書いてある
+  2026-12-01：ユーザーが MIT に決めた（`logs/decisions.md` 2026-12-01）。`docs/license-mit` で LICENSE を足し、README に書いた
 - [x] Claude の自作のカードから「出典：Claude の自作」の行を外す（`logs/decisions.md` 2026-10-29）。Web 原文のカードの出典はそのまま出す
   完了条件：Claude の自作のカードに出典の行が無く、Web 原文のカードには今までどおり出ている。SPEC.md「画面構成」1・README の該当の一文が今の動きに合っている
   2026-11-29：`fix/remove-claude-credit` で、出典の行を出すのを Web 原文のカードだけにした（今は Web 原文のカードが無いので、どのカードにも出ない）。SPEC.md・README・DESIGN.md を合わせた
