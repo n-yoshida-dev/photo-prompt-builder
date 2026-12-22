@@ -3,28 +3,7 @@
 子どもの思い出写真を ChatGPT / Gemini で加工するときの英語プロンプトを、スタイルと条件を画面で選ぶだけで組み立てる Web ツール。
 バックエンド無し・API 連携無しの静的サイト。写真はこのアプリでは扱わない（利用者が開いた先の AI の画面で添付する）。
 
-## セッション開始時にすること
-
-1. **`HANDOFF.md` を読む** — 現在地と次の一手だけがある（決定事項や履歴は持たない）
-2. **設計・方針を提案する前に `logs/decisions.md` を読む** — ユーザーと合意済みの判断。蒸し返さない
-
-未完タスクは SessionStart フックが `TODO.md` から自動で提示する。
-引き継ぎは、区切りごとに Claude が `apps-workflow:handoff` をユーザーに聞かずに呼んで書く（`../CLAUDE.md`）。
-
-## ドキュメントの役割
-
-| ファイル | 役割 | 読み手 |
-|---|---|---|
-| `HANDOFF.md` | 現在地と次の一手だけ。履歴は持たない | AI |
-| `logs/decisions.md` | ユーザーと合意した判断の台帳。`/decide` で追記 | AI |
-| `PLAN.md` | 何を作るか・なぜ作るか | AI |
-| `SPEC.md` | 確定仕様。実装が参照する正本 | AI |
-| `DESIGN.md` | 見た目の決まり（色・書体・形・避ける形）。画面のファイル（`.css`・`.tsx`）を変える前に読む | AI |
-| `TODO.md` | タスクと進捗 | AI |
-| `KNOWLEDGE.md` | 技術的な設計判断・ハマりどころ | AI |
-| `docs/` | 要件定義・アーキテクチャの解説、ユーザー提供のプロンプト原文 | 人間 |
-
-**同じ事実を AI 用と人間用の両方に書かない。** AI 用から人間用へリンクする。
+共通の決まり（始めに読む物・文書の役割・進め方・Git・個人情報）は `../CLAUDE.md`。自動で読まれる。ここには、このアプリだけの決まりを書く。
 
 ## 守ること
 
@@ -51,16 +30,3 @@
   範囲の絞り込み（場所と人物を作り替えるスタイルなら）・括弧の中・確かめた形の文は、Claude が KNOWLEDGE から書き足した
 - ロジックを変更したら、対応する単体テストを同時に更新する
 - 秘密情報をリポジトリに入れない（API キーはそもそも使わない設計）
-
-## Claude Code の設定
-
-共通のフック・スキル・エージェントは [apps-workflow プラグイン](https://github.com/n-yoshida-dev/claude-plugins)から来る（`.claude/settings.json` の `enabledPlugins`）。
-部品の一覧はプラグインの [README](https://github.com/n-yoshida-dev/claude-plugins/blob/main/plugins/apps-workflow/README.md) にあり、ここには写さない（写すと古くなる）。
-`enabledPlugins` に書くだけでは入らず、アプリごとに project スコープの install が要る（手順は `../app-template/SETUP.md` §2）。
-
-このアプリ固有のフック・スキルは `.claude/` に置く。固有のルールが増えたら `.claude/rules/` に切り出し、CLAUDE.md からはリンクだけにする。
-
-## 共通ルール
-
-自作プロダクト共通の開発ルール（技術スタック・Git運用・コーディング規則）は `../CLAUDE.md` にある。
-上位ディレクトリの CLAUDE.md は自動でロードされる。
