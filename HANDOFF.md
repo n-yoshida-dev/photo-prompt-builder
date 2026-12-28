@@ -39,14 +39,14 @@
 
 ## 現在地
 
-- フェーズ：公開まで完了。https://n-yoshida-dev.github.io/photo-prompt-builder/ （リポジトリは Public。main に入るたびに `pages.yml` が公開し直す）。ここからは TODO.md「公開後」
+- フェーズ：公開まで完了。https://photo-prompt-builder.n-yoshida.dev/ （前の GitHub Pages の住所からは自動で移る。リポジトリは Public。main に入るたびに `pages.yml` が公開し直す）。ここからは TODO.md「公開後」
 - 公開版の iPhone での確かめは 2026-10-18 に済んだ（ChatGPT のアプリが開きプロンプトが全文入る、2 列のスタイル。ユーザーの「1, 3はOK」）
 - スマホの 2 列のスタイルで下のカードがずれる件は、今のままにすると決めた（ユーザーの「Aで」。`logs/decisions.md` 2026-10-19）
 - 見た目の確認待ち 2 件（W1・W2）は 2026-11-29 に今のままで閉じた（`logs/decisions.md` 2026-11-29）
 - 子どもの写真の試しは済んだ（ChatGPT「問題なかった」、Gemini「画像編集もできた。」）。宣伝してよい状態
 - Gemini の開くボタンは `/app/download/mobile`（PR #52 で公開。iPhone ではアプリ、PC では今までと同じ `/app`。KNOWLEDGE.md 2026-10-20）。公開版のボタンで iPhone のアプリが開くのは、ユーザーが 2026-10-20 に確かめた
 - X（SNS）の宣伝文の案は 2026-10-20 に会話で渡した（リポジトリには置いていない）
-- ドメインは買わず、GitHub Pages のままにすると決めた（`logs/decisions.md` 2026-10-29。10-24 の omoide-prompt.com の決定を置き換え）。専用ドメインへの移行と AdSense は TODO.md「保留」H1・H2。
+- このアプリ専用のドメインは買わず、置き場所は GitHub Pages のままにすると決めた（住所は 2026-12-28 に、共通のドメイン n-yoshida.dev の下に変えた。`logs/decisions.md` 2026-12-28・2026-10-29。10-24 の omoide-prompt.com の決定を置き換え）。専用ドメインへの移行と AdSense は TODO.md「保留」H1・H2。
   X の宣伝は今の住所でしてよい
 - 「出典：Claude の自作」の行は外した（PR #61）。画面のいちばん下に Amazon の商品 3 つへの文字のリンクと断り書きを置いた（`feat/amazon-links`。開いただけでは Amazon と通信しない）。
   リポジトリの説明文とホームページの欄は入れた
