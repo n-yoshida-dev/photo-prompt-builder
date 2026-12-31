@@ -64,13 +64,13 @@ Codex に渡した写真の説明は次のとおり（英文は渡したまま�
 
   作った画像（Output）は、作った利用者（このリポジトリの持ち主）のものになる。同じ規約の「Similarity of content」のとおり、ほかの利用者が似た画像を受け取ることはある
 - 同じ規約の「What you cannot do」に「Represent that Output was human-generated when it was not.」とある。画面には、見本が AI で作ったものだと一覧の下に書いている
-- 元の写真は AI で作った架空の写真で、実在の人は写っていない（`CLAUDE.md`「守ること」：架空の写真はダミー画像として扱い、スタイルの見本に使ってよい）。実在の子どもの写真は使っていない
+- 元の写真は AI で作った架空の写真で、実在の人は写っていない（`AGENTS.md`「守ること」：架空の写真はダミー画像として扱い、スタイルの見本に使ってよい）。実在の子どもの写真は使っていない
 - このリポジトリ全体のライセンスは未定（`README.md`）
 
 ## 作り直す手順（プロンプトを変えて `samples.test.ts` が落ちたとき）
 
 1. 今のプロンプト（既定の条件）を取り出す。`buildPrompt(defaultSelection('<プリセット id>'))` の結果で、`frontend/src/data/__snapshots__/catalog.test.ts.snap` にも同じ全文がある
-2. 次の依頼文の `<プロンプト>` に 1 の全文を入れ、上の表と同じ元の写真を添えて Codex に渡す（Claude が動かすときの呼び方は、apps の `CLAUDE.md`「Codex を呼ぶときは」と `KNOWLEDGE.md` 2026-10-06）
+2. 次の依頼文の `<プロンプト>` に 1 の全文を入れ、上の表と同じ元の写真を添えて Codex に渡す（Claude が動かすときの呼び方は、`CLAUDE.md`「Claude Code だけの決まり」と `KNOWLEDGE.md` 2026-10-06）
 
    ```text
    Use the built-in image_gen tool to create exactly ONE image from the attached photo (the attached photo is the source to transform). Use the prompt between the BEGIN and END lines exactly as written, without adding, removing, or rephrasing anything. Then copy the generated file into the current working directory as <名前>.png. Do not do anything else and do not create or edit any other files.
